@@ -10,6 +10,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    # Self-check: read back what was written and verify it is intact.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt content differs from ENTRY"
+    assert 1 <= len(written) <= 1000, f"entry length {len(written)} out of range"
+    print(f"entry.txt written: {len(written)} characters")
 
 if __name__ == "__main__":
     main()
